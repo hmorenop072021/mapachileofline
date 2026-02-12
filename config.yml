@@ -1,0 +1,36 @@
+graphhopper:
+  datareader.file: chile-260211.osm.pbf
+  
+  # 1. Perfiles (Sintaxis v11.0)
+  # ELIMINADO: 'vehicle: car' (causa el error)
+  # NUEVO: 'custom_model_files: [car.json]' carga el comportamiento estándar
+  profiles:
+    - name: car
+      custom_model_files: [car.json]
+
+    - name: foot
+      custom_model_files: [foot.json]
+
+  # 2. Modos de velocidad (CH)
+  profiles_ch:
+    - profile: car
+    - profile: foot
+
+  # 3. Importación de mapa
+  # Dejar vacío para que 'foot' pueda usar aceras y caminos
+  import.osm.ignored_highways: ""
+
+  # 4. Configuración técnica
+  graph.location: graph-cache
+  graph.dataaccess.default_type: RAM_STORE
+  graph.encoded_values: car_access, car_average_speed, foot_access, hike_rating, foot_priority, country, road_class, foot_road_access, mtb_rating, foot_average_speed
+
+server:
+  application_connectors:
+  - type: http
+    port: 8989
+    bind_host: 0.0.0.0
+  admin_connectors:
+  - type: http
+    port: 8990
+    bind_host: 0.0.0.0
